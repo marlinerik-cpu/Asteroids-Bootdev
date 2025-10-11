@@ -12,14 +12,16 @@ def main():
     clock = pygame.time.Clock() #creates a clock used to control fps
     dt = 0
     while True:
+        dt = clock.tick(60)/1000 #sets game to 60 fps
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        player.update(dt)
         screen.fill((0,0,0))
         player.draw(screen)
         pygame.display.flip()
         
-        dt = clock.tick(60)/1000 #sets game to 60 fps
+        
         
         
 if __name__ == "__main__":
